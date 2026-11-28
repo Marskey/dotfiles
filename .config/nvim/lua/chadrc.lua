@@ -71,8 +71,9 @@ M.base46 = {
     TreesitterContextLineNumber = { fg = "#A7C080", bg = "#36433D", bold = true },
     TreesitterContextBottom = { underline = true, sp = "#5D7051" },
     TreesitterContextLineNumberBottom = { link = "TreesitterContextBottom" },
-    -- TabLine = { link = "NonText" }, -- xxx cterm=underline ctermfg=15 ctermbg=242 gui=underline guibg=DarkGrey
-    -- TabLineFill = { link = "WinBar" }, --    xxx cterm=reverse gui=reverse
+    TabLineSel = { fg = "black", bg = "vibrant_green", bold = true },
+    TabLine = { fg = "white", bg = "one_bg" },
+    TabLineFill = { bg = "darker_black" },
   },
 }
 return M
