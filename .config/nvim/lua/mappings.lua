@@ -19,6 +19,15 @@ end
 map("n", "*", ":keepjumps normal! mi*`i<CR>")
 map("n", "<A-o>", "<cmd> !open %:p:h <CR>")
 map("n", "<Space>", "<Nop>")
+if vim.fn.has "nvim-0.13" == 1 then
+  map("n", "|", function()
+    local ns = vim.api.nvim_create_namespace "nvim.multicursor"
+    if vim.v.count > 0 or #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, { limit = 1 }) == 0 then
+      return "|"
+    end
+    return "<Cmd>lua require('configs.multicursor').align_cursors()<CR>"
+  end, { expr = true, desc = "Align multicursors or jump to column" })
+end
 map("n", "<leader>x", "<cmd> bp<bar>sp<bar>bn<bar>bd <CR>", { desc = "close buffer without closing window" })
 
 -- M.lspconfig = {

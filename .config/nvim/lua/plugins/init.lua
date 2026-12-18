@@ -285,17 +285,24 @@ return {
     },
     init = function()
       vim.opt.updatetime = 50
+      local group = vim.api.nvim_create_augroup("barbecue.updater", {})
+      local function update()
+        require("barbecue.ui").update()
+      end
+
       vim.api.nvim_create_autocmd({
         "WinScrolled", -- or WinResized on NVIM-v0.9 and higher
         "BufWinEnter",
         "CursorHold",
         "InsertLeave",
-        "BufModifiedSet",
       }, {
-        group = vim.api.nvim_create_augroup("barbecue.updater", {}),
-        callback = function()
-          require("barbecue.ui").update()
-        end,
+        group = group,
+        callback = update,
+      })
+      vim.api.nvim_create_autocmd("OptionSet", {
+        group = group,
+        pattern = "modified",
+        callback = update,
       })
     end,
   },
